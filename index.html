@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaigongdin Panmei for Tamenglong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron:#FF9933;
+    --saffron-deep:#E07B10;
+    --green:#0E7A34;
+    --green-deep:#0A5C27;
+    --navy:#122036;
+    --navy-deep:#0B1526;
+    --cream:#FBF8F2;
+    --paper:#FFFFFF;
+    --ink:#1C2430;
+    --ink-soft:#5B6472;
+    --gold:#C89B3C;
+    --hairline: rgba(18,32,54,0.10);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .eyebrow{
+    font-family:'Source Sans 3',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--saffron-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:2px;
+    background:var(--saffron-deep);
+    display:inline-block;
+  }
+  .tricolor-rule{
+    height:5px;
+    width:100%;
+    background:linear-gradient(90deg, var(--saffron) 0 33%, var(--paper) 33% 67%, var(--green) 67% 100%);
+  }
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(251,248,242,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 28px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--navy);
+  }
+  .brand-seal{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--saffron);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:15px;
+    border:2px solid var(--saffron);
+    flex-shrink:0;
+  }
+  nav.links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+    margin:0;padding:0;
+  }
+  nav.links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition:color .2s;
+  }
+  nav.links a:hover{color:var(--saffron-deep);}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 22px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--saffron);
+    color:var(--navy-deep);
+    box-shadow:0 8px 20px -8px rgba(255,153,51,0.6);
+  }
+  .btn-primary:hover{box-shadow:0 12px 24px -8px rgba(255,153,51,0.75);}
+  .btn-outline{
+    background:transparent;
+    border:1.5px solid var(--navy);
+    color:var(--navy);
+  }
+  .btn-outline:hover{background:var(--navy);color:#fff;}
+  .btn-light{
+    background:#fff;
+    color:var(--navy);
+  }
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;}}
+  .nav-links-wrap{display:none;}
+  @media(min-width:860px){.nav-links-wrap{display:flex;align-items:center;gap:34px;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:76px 0 90px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(255,153,51,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at -10% 110%, rgba(14,122,52,0.12), transparent 60%),
+      var(--cream);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:52px;
+    align-items:center;
+  }
+  @media(min-width:920px){
+    .hero-grid{grid-template-columns:1.15fr 0.85fr;}
+  }
+  .hero-tag{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+    background:rgba(14,122,52,0.09);
+    border:1px solid rgba(14,122,52,0.25);
+    padding:7px 14px;
+    border-radius:999px;
+    display:inline-block;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px,5.2vw,58px);
+    line-height:1.04;
+    font-weight:700;
+    color:var(--navy-deep);
+  }
+  .hero h1 .last{color:var(--saffron-deep);}
+  .hero-sub{
+    margin-top:18px;
+    font-size:19px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .hero-sub2{
+    margin-top:6px;
+    font-size:15.5px;
+    color:var(--ink-soft);
+  }
+  .hero-quote{
+    margin-top:28px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    line-height:1.5;
+    color:var(--navy);
+    border-left:3px solid var(--saffron);
+    padding-left:18px;
+  }
+  .hero-strap{
+    margin-top:20px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.1em;
+    color:var(--green-deep);
+  }
+  .hero-loc{
+    margin-top:6px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .seal-frame{
+    position:relative;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 60px -20px rgba(18,32,54,0.4);
+    overflow:hidden;
+  }
+  .seal-frame::before{
+    content:"";
+    position:absolute;
+    inset:-14px;
+    border-radius:50%;
+    background:conic-gradient(from 0deg, var(--saffron), var(--paper) 33%, var(--green) 66%, var(--saffron) 100%);
+    z-index:-1;
+    opacity:.9;
+  }
+  .seal-frame::after{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border-radius:50%;
+    border:1.5px dashed rgba(255,153,51,0.55);
+    z-index:2;
+    pointer-events:none;
+  }
+  .seal-frame img{
+    position:absolute;
+    inset:14px;
+    width:calc(100% - 28px);
+    height:calc(100% - 28px);
+    border-radius:50%;
+    object-fit:cover;
+    z-index:1;
+  }
+  .seal-initials{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:78px;
+    color:var(--saffron);
+    line-height:1;
+  }
+  .seal-caption{
+    position:absolute;
+    bottom:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    padding:8px 18px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--navy);
+    white-space:nowrap;
+    box-shadow:0 8px 18px -10px rgba(18,32,54,0.25);
+  }
+
+  /* ===== SECTION shell ===== */
+  section{
+    padding:84px 0;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:44px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,38px);
+    margin-top:12px;
+    font-weight:600;
+  }
+  .section-head .desc{
+    margin-top:14px;
+    font-size:16px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .band-alt{background:#fff;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);}
+
+  /* ===== FAMILY ===== */
+  .family-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media(min-width:760px){.family-grid{grid-template-columns:1fr 1fr;}}
+  .family-card{
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .family-icon{
+    width:40px;height:40px;
+    border-radius:10px;
+    background:rgba(255,153,51,0.12);
+    color:var(--saffron-deep);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-size:18px;
+  }
+  .family-card .role{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+    margin-bottom:4px;
+  }
+  .family-card .name{
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .family-card .meta{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:3px;
+    line-height:1.5;
+  }
+
+  /* ===== EDUCATION timeline (horizontal) ===== */
+  .edu-track{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    position:relative;
+  }
+  @media(min-width:900px){
+    .edu-track{grid-template-columns:repeat(5,1fr);}
+  }
+  .edu-item{
+    position:relative;
+    padding:28px 20px 20px;
+    border-left:2px solid var(--hairline);
+  }
+  @media(min-width:900px){
+    .edu-item{border-left:none;border-top:2px solid var(--hairline);padding:28px 18px 0;}
+  }
+  .edu-item .dot{
+    position:absolute;
+    left:-7px;top:20px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--saffron);
+    border:2px solid var(--cream);
+  }
+  @media(min-width:900px){
+    .edu-item .dot{left:18px;top:-7px;}
+  }
+  .edu-item .tag{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--saffron-deep);
+  }
+  .edu-item h4{
+    font-size:16.5px;
+    margin-top:8px;
+    font-weight:600;
+  }
+  .edu-item .school{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:5px;
+  }
+  .edu-item .badge{
+    margin-top:10px;
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    color:var(--green-deep);
+    background:rgba(14,122,52,0.09);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+
+  /* ===== CAREER vertical timeline ===== */
+  .career-wrap{
+    position:relative;
+    max-width:860px;
+  }
+  .career-wrap::before{
+    content:"";
+    position:absolute;
+    left:21px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(var(--saffron), var(--green));
+    opacity:.5;
+  }
+  .career-item{
+    position:relative;
+    padding-left:64px;
+    margin-bottom:38px;
+  }
+  .career-item:last-child{margin-bottom:0;}
+  .career-icon{
+    position:absolute;
+    left:0;top:0;
+    width:44px;height:44px;
+    border-radius:12px;
+    background:var(--navy);
+    color:var(--saffron);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;
+    box-shadow:0 8px 18px -8px rgba(18,32,54,0.35);
+  }
+  .career-item h4{
+    font-size:17.5px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .career-item p{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.65;
+  }
+
+  /* ===== CARD GRID (intl exposure) ===== */
+  .card-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  @media(min-width:760px){.card-grid{grid-template-columns:repeat(3,1fr);}}
+  .info-card{
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:26px;
+    transition:box-shadow .2s, transform .2s;
+  }
+  .info-card:hover{box-shadow:0 20px 40px -22px rgba(18,32,54,0.28);transform:translateY(-3px);}
+  .info-card .icon{
+    width:44px;height:44px;
+    border-radius:11px;
+    background:rgba(14,122,52,0.1);
+    color:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    margin-bottom:16px;
+  }
+  .info-card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+
+  /* ===== engagement + hobbies ===== */
+  .engage-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  @media(min-width:860px){.engage-wrap{grid-template-columns:1.4fr 1fr;}}
+  .bullet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;}
+  .bullet-list li{
+    display:flex;gap:14px;
+    font-size:15px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .bullet-list li::before{
+    content:"";
+    flex-shrink:0;
+    width:8px;height:8px;
+    border-radius:50%;
+    margin-top:7px;
+    background:var(--saffron);
+  }
+  .hobby-box{
+    background:var(--navy);
+    border-radius:var(--radius);
+    padding:28px;
+    color:#fff;
+  }
+  .hobby-box h4{color:#fff;font-size:16px;margin-bottom:16px;font-weight:600;}
+  .hobby-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14.5px;color:rgba(255,255,255,0.85);}
+  .hobby-row:last-child{margin-bottom:0;}
+  .hobby-row .ic{
+    width:34px;height:34px;
+    border-radius:8px;
+    background:rgba(255,153,51,0.16);
+    color:var(--saffron);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    flex-shrink:0;
+  }
+
+  /* ===== VISION ===== */
+  .vision-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  @media(min-width:700px){.vision-grid{grid-template-columns:1fr 1fr;}}
+  @media(min-width:1080px){.vision-grid{grid-template-columns:repeat(3,1fr);}}
+  .vision-card{
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .vision-card.wide{grid-column:1 / -1;}
+  @media(min-width:700px){.vision-card.wide{grid-column:span 2;}}
+  @media(min-width:1080px){.vision-card.wide{grid-column:span 1;}}
+  .vision-icon{
+    width:48px;height:48px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    color:#fff;
+  }
+  .vision-icon.saf{background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));}
+  .vision-icon.grn{background:linear-gradient(135deg,var(--green),var(--green-deep));}
+  .vision-icon.nvy{background:linear-gradient(135deg,#2c3e5c,var(--navy-deep));}
+  .vision-card h4{font-size:18px;font-weight:600;}
+  .vision-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  .vision-sub{
+    list-style:none;margin:4px 0 0;padding:0;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .vision-sub li{
+    font-size:14px;
+    color:var(--ink-soft);
+    display:flex;gap:9px;
+    line-height:1.5;
+  }
+  .vision-sub li::before{content:"—";color:var(--saffron-deep);font-weight:700;flex-shrink:0;}
+
+  .vision-banner{
+    margin-top:36px;
+    border-radius:18px;
+    padding:38px 36px;
+    background:linear-gradient(120deg, var(--saffron) 0%, var(--saffron-deep) 45%, var(--green-deep) 100%);
+    color:#fff;
+    text-align:center;
+  }
+  .vision-banner p{
+    font-family:'Fraunces',serif;
+    font-size:clamp(18px,2.4vw,23px);
+    font-style:italic;
+    line-height:1.55;
+    max-width:820px;
+    margin:0 auto;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  @media(min-width:800px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+  .gallery-card{
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    box-shadow:0 14px 30px -20px rgba(18,32,54,0.3);
+  }
+  .gallery-card .img-wrap{
+    aspect-ratio:4/3;
+    overflow:hidden;
+  }
+  .gallery-card img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery-card:hover img{transform:scale(1.06);}
+  .gallery-card figcaption{
+    padding:16px 18px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .gallery-card figure{margin:0;}
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  @media(min-width:900px){.contact-wrap{grid-template-columns:0.9fr 1.1fr;}}
+  .contact-card{
+    background:var(--navy);
+    color:#fff;
+    border-radius:20px;
+    padding:36px;
+  }
+  .contact-card h3{color:#fff;font-size:22px;margin-bottom:8px;font-weight:600;}
+  .contact-card .lead{color:rgba(255,255,255,0.72);font-size:14.5px;line-height:1.6;margin-bottom:26px;}
+  .contact-row{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 0;
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  .contact-row:first-of-type{border-top:none;}
+  .contact-row .ic{
+    width:40px;height:40px;
+    border-radius:10px;
+    background:rgba(255,153,51,0.18);
+    color:var(--saffron);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+    flex-shrink:0;
+  }
+  .contact-row a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+  }
+  .contact-row .lbl{font-size:12px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+
+  .form-card{
+    background:var(--paper);
+    border:1px solid var(--hairline);
+    border-radius:20px;
+    padding:36px;
+  }
+  .form-card h3{font-size:20px;margin-bottom:22px;font-weight:600;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:7px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding:13px 15px;
+    border-radius:10px;
+    border:1.5px solid var(--hairline);
+    font-family:'Source Sans 3',sans-serif;
+    font-size:14.5px;
+    background:var(--cream);
+    color:var(--ink);
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--saffron);
+    box-shadow:0 0 0 3px rgba(255,153,51,0.18);
+  }
+  .form-submit{
+    width:100%;
+    justify-content:center;
+    padding:14px;
+    font-size:15px;
+  }
+  .form-note{
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  .closing-banner{
+    margin-top:60px;
+    background:var(--navy-deep);
+    border-radius:22px;
+    padding:50px 36px;
+    text-align:center;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing-banner::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 600px 300px at 20% 0%, rgba(255,153,51,0.18), transparent 60%),
+               radial-gradient(ellipse 600px 300px at 80% 100%, rgba(14,122,52,0.2), transparent 60%);
+  }
+  .closing-banner *{position:relative;}
+  .closing-banner p.q{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:clamp(19px,2.6vw,26px);
+    max-width:760px;
+    margin:0 auto 26px;
+    line-height:1.5;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--navy-deep);
+    color:rgba(255,255,255,0.7);
+    padding:50px 0 26px;
+  }
+  .foot-top{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:28px;
+    padding-bottom:30px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .foot-brand{color:#fff;font-family:'Fraunces',serif;font-size:19px;font-weight:600;}
+  .foot-brand span{display:block;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);margin-top:6px;}
+  .foot-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .foot-links a{
+    color:rgba(255,255,255,0.75);
+    text-decoration:none;
+    font-size:14px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .foot-links a:hover{color:var(--saffron);}
+  .foot-bottom{
+    padding-top:22px;
+    font-size:12.5px;
+    color:rgba(255,255,255,0.4);
+    text-align:center;
+  }
+
+  /* reveal animation */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .gallery-card:hover img{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-seal">GP</div>
+      Gaigongdin Panmei
+    </div>
+    <div class="nav-links-wrap">
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#career">Career</a>
+        <a href="#vision">Vision</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">Join the Campaign</a>
+    </div>
+  </div>
+  <div class="tricolor-rule"></div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag">Intending BJP Candidate · 53-AC Tamenglong</span>
+      <h1>GAIGONGDIN PANMEI<br><span class="last">IRS (Retd.)</span></h1>
+      <p class="hero-sub">Retired Principal Director General, CBIC — IRS 1989 Batch</p>
+      <p class="hero-sub2">Manipur Legislative Assembly Election 2027</p>
+      <p class="hero-quote">"Committed to Transparent Governance, Inclusive Development and a Prosperous Tamenglong."</p>
+      <p class="hero-strap">EXPERIENCED LEADERSHIP &nbsp;·&nbsp; PROVEN INTEGRITY &nbsp;·&nbsp; DEDICATED TO OUR PEOPLE</p>
+      <p class="hero-loc">53-AC Tamenglong, Tamenglong District, Manipur</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Join the Campaign</a>
+        <a href="#career" class="btn btn-outline">Learn About His Journey</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="seal-frame">
+        <img src="assets/portrait.jpg" alt="Gaigongdin Panmei">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Roots</span>
+      <h2>Family Background</h2>
+      <p class="desc">Born and raised in Tamenglong, grounded by a family of public service, education, and community commitment.</p>
+    </div>
+    <div class="family-grid">
+      <div class="family-card reveal">
+        <div class="family-icon">&#127968;</div>
+        <div>
+          <div class="role">Born</div>
+          <div class="name">Duiluan Village</div>
+          <div class="meta">Tamenglong District, Manipur</div>
+        </div>
+      </div>
+      <div class="family-card reveal">
+        <div class="family-icon">&#128106;</div>
+        <div>
+          <div class="role">Parents</div>
+          <div class="name">(L) Lanjin Panmei &amp; (L) Khiusiniu Panmei</div>
+          <div class="meta">Father and mother</div>
+        </div>
+      </div>
+      <div class="family-card reveal">
+        <div class="family-icon">&#128141;</div>
+        <div>
+          <div class="role">Spouse</div>
+          <div class="name">Meikingailu @ Rita</div>
+          <div class="meta">BA (Hons), MA, B.Ed, BLIS — Self-employed</div>
+        </div>
+      </div>
+      <div class="family-card reveal">
+        <div class="family-icon">&#128218;</div>
+        <div>
+          <div class="role">Son</div>
+          <div class="name">Dithaingam</div>
+          <div class="meta">B.Sc Physics (Hons), Delhi University — Working</div>
+        </div>
+      </div>
+      <div class="family-card reveal">
+        <div class="family-icon">&#127891;</div>
+        <div>
+          <div class="role">Daughter</div>
+          <div class="name">Ringsaanthuanliu</div>
+          <div class="meta">Currently studying</div>
+        </div>
+      </div>
+      <div class="family-card reveal">
+        <div class="family-icon">&#127970;</div>
+        <div>
+          <div class="role">Brother</div>
+          <div class="name">Khangthuanang Panmei</div>
+          <div class="meta">Ex-MLA, 53-AC Tamenglong</div>
+        </div>
+      </div>
+      <div class="family-card reveal" style="grid-column:1/-1;">
+        <div class="family-icon">&#127793;</div>
+        <div>
+          <div class="role">Sisters</div>
+          <div class="name">Buiningliu (Retired) &amp; Dr. Chamgongliu (Educator)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Academic Record</span>
+      <h2>Education</h2>
+      <p class="desc">A record of academic distinction from Tamenglong's neighbouring hills to Delhi University and the United States.</p>
+    </div>
+    <div class="edu-track">
+      <div class="edu-item reveal"><span class="dot"></span>
+        <div class="tag">Matriculation</div>
+        <h4>Meghalaya Board</h4>
+        <div class="badge">17th Position — Topper</div>
+      </div>
+      <div class="edu-item reveal"><span class="dot"></span>
+        <div class="tag">Pre-University</div>
+        <h4>NEHU</h4>
+        <div class="badge">4th Position — Topper</div>
+      </div>
+      <div class="edu-item reveal"><span class="dot"></span>
+        <div class="tag">Graduation</div>
+        <h4>BA (Hons)</h4>
+        <div class="school">Delhi University</div>
+      </div>
+      <div class="edu-item reveal"><span class="dot"></span>
+        <div class="tag">Post-Graduation</div>
+        <h4>MA (History)</h4>
+        <div class="school">Delhi University</div>
+      </div>
+      <div class="edu-item reveal"><span class="dot"></span>
+        <div class="tag">International</div>
+        <h4>MPA</h4>
+        <div class="school">Master of Public Affairs, University of Minnesota, USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="career" class="band-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">1989 Batch</span>
+      <h2>Civil Service Career — IRS</h2>
+      <p class="desc">Thirty-five years in the Indian Revenue Service, rising to the Government of India's most senior administrative ranks.</p>
+    </div>
+    <div class="career-wrap">
+      <div class="career-item reveal">
+        <div class="career-icon">&#127970;</div>
+        <h4>35 Years in the Indian Revenue Service</h4>
+        <p>Retired on 31st March 2025 as Principal Director General (Secretary-level), NACIN, CBIC — with All-India jurisdiction.</p>
+      </div>
+      <div class="career-item reveal">
+        <div class="career-icon">&#128188;</div>
+        <h4>Key Charges Held</h4>
+        <p>Commissioner of Customs (North Eastern Region, Shillong), Central GST Commissioner (Manipur State), Commissioner (Audit) Guwahati, and Additional Commissioner (Service Tax) Kolkata.</p>
+      </div>
+      <div class="career-item reveal">
+        <div class="career-icon">&#128176;</div>
+        <h4>Central Deputation</h4>
+        <p>Deputy Managing Director, NCDC New Delhi, and Financial Advisor, NEC (DoNER Ministry, Joint Secretary-level) — over 10 years' experience in development finance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="international">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Beyond Borders</span>
+      <h2>International Exposure</h2>
+      <p class="desc">Representing India on the global stage — from customs diplomacy to regional trade and connectivity negotiations.</p>
+    </div>
+    <div class="card-grid">
+      <div class="info-card reveal">
+        <div class="icon">&#127760;</div>
+        <p>Represented India/CBIC at WCO conferences in Bangkok and Brussels; led Indian delegations for India-China-Myanmar (UNODC) and Indo-Bangladesh Customs talks.</p>
+      </div>
+      <div class="info-card reveal">
+        <div class="icon">&#128739;</div>
+        <p>World Bank Study Group member on regional trade &amp; logistics (South East Asia and Europe); team member for the India-Myanmar-Thailand Trilateral Highway negotiations.</p>
+      </div>
+      <div class="info-card reveal">
+        <div class="icon">&#127891;</div>
+        <p>Government of India Fellow, Humphrey School of Public Affairs, University of Minnesota, USA; trained at Wageningen University (Netherlands) and Royal Academy of Customs, Malaysia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Beyond Office</span>
+      <h2>Public &amp; Community Engagement</h2>
+    </div>
+    <div class="engage-wrap">
+      <ul class="bullet-list reveal">
+        <li>President, IRS Association (CIT), North East Chapter — two terms.</li>
+        <li>Active in student and community welfare initiatives; authored papers on Indo-Myanmar Border Trade and regional connectivity.</li>
+      </ul>
+      <div class="hobby-box reveal">
+        <h4>Hobbies &amp; Interests</h4>
+        <div class="hobby-row"><span class="ic">&#127807;</span> Gardening</div>
+        <div class="hobby-row"><span class="ic">&#9968;</span> Trekking</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Road Ahead</span>
+      <h2>Vision for Tamenglong</h2>
+      <p class="desc">Building on decades of public service experience to bring real, lasting change to Tamenglong District.</p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card wide reveal">
+        <div class="vision-icon saf">&#127891;</div>
+        <h4>Education</h4>
+        <p>Strengthening educational infrastructure across Tamenglong so students can compete anywhere in India.</p>
+        <ul class="vision-sub">
+          <li>A dedicated Competitive Exam Centre for SSC, Banking, CUET, and other national-level exams</li>
+          <li>A B.Ed College to train future teachers</li>
+          <li>A D.El.Ed College to build a strong foundation in elementary education</li>
+          <li>A fully functioning Science College to open new academic pathways</li>
+        </ul>
+      </div>
+      <div class="vision-card reveal">
+        <div class="vision-icon grn">&#128188;</div>
+        <h4>Employment &amp; Entrepreneurship for Youth</h4>
+        <p>Creating real employment and entrepreneurship opportunities for the unemployed youth of Tamenglong — empowering job aspirants and college graduates to build their futures without leaving home.</p>
+      </div>
+      <div class="vision-card reveal">
+        <div class="vision-icon nvy">&#10084;&#65039;</div>
+        <h4>Healthcare</h4>
+        <p>Improving healthcare infrastructure and access to quality medical care across every village in the constituency.</p>
+      </div>
+      <div class="vision-card reveal">
+        <div class="vision-icon saf">&#128739;</div>
+        <h4>Connectivity</h4>
+        <p>Better roads, digital connectivity, and infrastructure linking Tamenglong to the rest of Manipur and the region — drawing on his experience in cross-border trade and highway negotiations.</p>
+      </div>
+      <div class="vision-card reveal">
+        <div class="vision-icon grn">&#129309;</div>
+        <h4>Tribal Welfare</h4>
+        <p>Protecting and promoting the rights, culture, and economic development of the tribal communities of Tamenglong.</p>
+      </div>
+    </div>
+
+    <div class="vision-banner reveal">
+      <p>"Young people, job aspirants, college students, and unemployed youth deserve a leader committed to fulfilling these needs and building a better future for the next generation."</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="band-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">On the Ground</span>
+      <h2>Reaching Out to the People</h2>
+      <p class="desc">Connecting with and listening to the citizens of Tamenglong.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <figure>
+          <div class="img-wrap"><img src="assets/gallery-1.jpg" alt="Public meeting with citizens of Tamenglong"></div>
+          <figcaption>Public meeting with citizens of Tamenglong</figcaption>
+        </figure>
+      </div>
+      <div class="gallery-card reveal">
+        <figure>
+          <div class="img-wrap"><img src="assets/gallery-2.jpg" alt="Listening session with local residents of Tamenglong"></div>
+          <figcaption>Listening session with local residents of Tamenglong</figcaption>
+        </figure>
+      </div>
+      <div class="gallery-card reveal">
+        <figure>
+          <div class="img-wrap"><img src="assets/gallery-3.jpg" alt="Meeting with BJP karyakartas and supporters, Tamenglong"></div>
+          <figcaption>Meeting with BJP karyakartas and supporters, Tamenglong</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get Involved</span>
+      <h2>Join the Campaign</h2>
+      <p class="desc">Be part of the movement for a transparent, inclusive, and prosperous Tamenglong.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-card reveal">
+        <h3>Get in Touch</h3>
+        <p class="lead">Reach out directly — every message helps build a stronger Tamenglong together.</p>
+        <div class="contact-row">
+          <div class="ic">&#128222;</div>
+          <div>
+            <div class="lbl">Phone</div>
+            <a href="tel:+919436923241">+91 94369 23241</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">&#128247;</div>
+          <div>
+            <div class="lbl">Facebook</div>
+            <a href="https://www.facebook.com/search/top?q=gaigongdin%20panmei" target="_blank" rel="noopener">Gaigongdin Panmei</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">&#128205;</div>
+          <div>
+            <div class="lbl">Constituency</div>
+            <a href="#" style="cursor:default;">53-AC Tamenglong, Manipur</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3>Send a Message</h3>
+        <form onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='Thank you — your message has been noted.';">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="How would you like to get involved?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Submit</button>
+          <p class="form-note">We'll get back to you as soon as possible.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="closing-banner reveal">
+      <p class="q">"Committed to Transparent Governance, Inclusive Development and a Prosperous Tamenglong."</p>
+      <a href="tel:+919436923241" class="btn btn-light">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        Gaigongdin Panmei for Tamenglong
+        <span>Intending BJP Candidate | 53-AC Tamenglong | Manipur Assembly Election 2027</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://www.facebook.com/search/top?q=gaigongdin%20panmei" target="_blank" rel="noopener">&#128247; Gaigongdin Panmei</a>
+        <a href="tel:+919436923241">&#128222; +91 94369 23241</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      &copy; 2026 Gaigongdin Panmei for Tamenglong. Campaign informational site.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
